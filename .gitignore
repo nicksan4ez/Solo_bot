@@ -28,9 +28,12 @@ env/
 
 # Sensitive configuration files
 /config.py
+/config.staging.py
 /config.ini
 /alembic.ini
 /.env
+/deploy/*.env
+!/deploy/*.env.example
 
 # Backup files
 *.bak

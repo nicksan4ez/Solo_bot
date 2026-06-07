@@ -1,0 +1,71 @@
+name: solobot-staging
+
+services:
+  bot:
+    container_name: solobot-staging
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      BACK_DIR: /app/backups
+      GHCR_IMAGE: ${GHCR_IMAGE:-nicksan4ez/solo-brick}
+      APP_VERSION: ${APP_VERSION:-staging}
+      LB_HOST: 0.0.0.0
+      LB_PORT: ${SOLOBOT_LB_PORT:-3011}
+      WEBAPP_PORT: ${SOLOBOT_API_PORT:-3014}
+      BOT_WORKERS: ${BOT_WORKERS:-1}
+    ports:
+      - "127.0.0.1:${SOLOBOT_API_PORT:-3014}:${SOLOBOT_API_PORT:-3014}"
+      - "127.0.0.1:${SOLOBOT_LB_PORT:-3011}:${SOLOBOT_LB_PORT:-3011}"
+    volumes:
+      - ./config.staging.py:/app/config.py:ro
+      - staging_backups_data:/app/backups
+      - staging_web_uploads_data:/app/static/web_uploads
+      - staging_modules_data:/app/modules
+      - staging_storage_data:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; port=os.environ.get('WEBAPP_PORT','3014'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: solobot-staging-postgres
+    restart: unless-stopped
+    env_file:
+      - ./deploy/postgres.staging.env
+    volumes:
+      - staging_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: solobot-staging-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - staging_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  staging_postgres_data:
+  staging_redis_data:
+  staging_backups_data:
+  staging_web_uploads_data:
+  staging_modules_data:
+  staging_storage_data:

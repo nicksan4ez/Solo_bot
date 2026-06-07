@@ -1,0 +1,126 @@
+"""
+SoloBot production config template.
+
+Copy this file to config.py on the server and fill real values there.
+Do not commit config.py.
+"""
+
+API_TOKEN = "telegram-bot-token"
+USERNAME_BOT = "your_bot_username"
+ADMIN_ID = [123456789]
+SUPPORT_CHAT_URL = "https://t.me/your_support"
+
+BOT_SERVICE = "solobot.service"
+API_VERSION = 2
+API_HOST = "0.0.0.0"
+API_PORT = 3004
+API_CORS_ORIGINS = ["https://vpn.example.com"]
+API_LOGGING = True
+API_TOKEN_TTL_DAYS = 30
+
+WEBHOOK_HOST = "https://bot-api.example.com"
+WEBHOOK_PATH = "/webhook"
+WEBHOOK_SECRET_TOKEN = "change-me-random-webhook-secret"
+SITE_URL = "https://vpn.example.com"
+
+DB_NAME = "solobot"
+DB_USER = "solobot"
+DB_PASSWORD = "change-me-use-the-same-value-as-deploy-postgres-env"
+PG_HOST = "postgres"
+PG_PORT = 5432
+PG_IN_DOCKER = True
+DATABASE_URL = f"postgresql+asyncpg://{DB_USER}:{DB_PASSWORD}@{PG_HOST}:{PG_PORT}/{DB_NAME}"
+DB_POOL_SIZE = 10
+DB_MAX_OVERFLOW = 20
+USE_PGBOUNCER = False
+
+REDIS_URL = "redis://redis:6379/0"
+BACK_DIR = "/app/backups"
+BACKUP_TIME = "04:00"
+BACKUP_OTHER_BOT_TOKEN = None
+
+ADMIN_USERNAME = "3x-ui-admin"
+ADMIN_PASSWORD = "3x-ui-password"
+USE_XUI_TOKEN = False
+XUI_TOKEN = ""
+SUPERNODE = False
+PING_TIME = 300
+
+PROVIDERS_ENABLED = {
+    "STARS": True,
+    "YOOMONEY": False,
+    "YOOKASSA": False,
+    "ROBOKASSA": False,
+    "HELEKET": False,
+    "CRYPTOBOT": False,
+}
+USE_NEW_PAYMENT_FLOW = ["STARS"]
+RUB_TO_XTR = 1
+STARS_BOT_URL = "https://t.me/PremiumBot"
+
+# Fill only for enabled providers and modules installed in this fork.
+HELEKET_API_KEY = ""
+KASSAI_SHOP_ID = ""
+KASSAI_SECRET_KEY = ""
+KASSAI_WEBHOOK_RESPONSE = "OK"
+PARITYPAY_SECRET_KEY = ""
+PLATEGA_MERCHANT_ID = ""
+PLATEGA_API_SECRET = ""
+TRIBUTE_LINK = ""
+
+CHANNEL_REQUIRED = False
+CHANNEL_EXISTS = False
+CHANNEL_ID = 0
+CHANNEL_URL = ""
+DISABLE_DIRECT_START = False
+
+REMNAWAVE_LOGIN = ""
+REMNAWAVE_PASSWORD = ""
+REMNAWAVE_TOKEN_LOGIN_ENABLED = False
+REMNAWAVE_WEBAPP = False
+REMNAWAVE_WEBAPP_OPEN_IN_BROWSER = False
+
+INLINE_MODE = False
+REFERRAL_QR = True
+TOP_REFERRAL_BUTTON = True
+CHECK_REFERRAL_REWARD_ISSUED = True
+REFERRAL_BONUS_PERCENTAGES = {}
+
+USE_COUNTRY_SELECTION = True
+LEGACY_LINKS = False
+HAPP_CRYPTOLINK = True
+PUBLIC_LINK = True
+GIFT_BUTTON = True
+HWID_RESET_BUTTON = False
+DONATIONS_ENABLE = False
+
+NOTIFY_INACTIVE = True
+NOTIFY_INACTIVE_TRAFFIC = True
+NOTIFY_EXTRA_DAYS = 0
+RENEW_BUTTON_BEFORE_DAYS = 7
+DISCOUNT_ACTIVE_HOURS = 24
+HOT_LEAD_INTERVAL_HOURS = 24
+RENEWAL_PRICES = {}
+
+LOGIN_CODE_TTL_SEC = 600
+LOG_SESSION_DURATION = 3600
+EXECUTOR_POOL_SIZE = 4
+PROCESS_POOL_SIZE = 2
+DISPOSABLE_EMAIL_BLOCKLIST_EXTRA = []
+
+TELEGRAM_CLIENT_ID = ""
+TELEGRAM_CLIENT_SECRET = ""
+GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_SECRET = ""
+GOOGLE_REDIRECT_URI = ""
+YANDEX_CLIENT_ID = ""
+YANDEX_CLIENT_SECRET = ""
+YANDEX_REDIRECT_URI = ""
+OAUTH_SUCCESS_URI = ""
+TURNSTILE_SECRET_KEY = ""
+
+WEB_ADMIN_LOGIN = "admin"
+WEB_ADMIN_PASSWORD = "change-me-long-random-password"
+VAPID_PUBLIC_KEY = ""
+VAPID_PRIVATE_KEY = ""
+VAPID_CLAIMS_EMAIL = "mailto:admin@example.com"

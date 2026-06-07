@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import BigInteger, Column, DateTime, Float, ForeignKey, Integer, Numeric, String
+from sqlalchemy import BigInteger, Column, DateTime, Float, ForeignKey, Index, Integer, Numeric, String, text
 from sqlalchemy.dialects.postgresql import JSONB
 
 from ._base import Base, DictLikeMixin
@@ -20,3 +20,13 @@ class Payment(DictLikeMixin, Base):
     currency = Column(String(10), nullable=False, server_default="RUB")
     payment_id = Column(String(128), nullable=True, index=True)
     metadata_ = Column("metadata", JSONB, nullable=True)
+
+    __table_args__ = (
+        Index(
+            "uq_payments_provider_payment_id",
+            "payment_system",
+            "payment_id",
+            unique=True,
+            postgresql_where=text("payment_id IS NOT NULL"),
+        ),
+    )

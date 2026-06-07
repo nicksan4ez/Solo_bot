@@ -1450,6 +1450,20 @@ async def _migration_v32_add_polls(conn: AsyncConnection) -> None:
         )
 
 
+async def _migration_v33_unique_payment_provider_id(conn: AsyncConnection) -> None:
+    logger.info("[schema_upgrade] v33: unique provider/payment id for payment idempotency")
+    if not await _table_exists(conn, "payments"):
+        return
+    await _exec_ignore(
+        conn,
+        """
+        CREATE UNIQUE INDEX IF NOT EXISTS uq_payments_provider_payment_id
+        ON payments (payment_system, payment_id)
+        WHERE payment_id IS NOT NULL
+        """,
+    )
+
+
 _MIGRATIONS = [
     (1, "Добавление users.id", _migration_v1_add_users_id),
     (2, "Добавление user_id колонок", _migration_v2_add_user_id_columns),
@@ -1483,6 +1497,7 @@ _MIGRATIONS = [
     (30, "индекс users(created_at)", _migration_v30_add_users_created_at_index),
     (31, "Repair NULL tg_id mirrors", _migration_v31_repair_tg_mirror_nulls),
     (32, "Таблицы опросов (polls/poll_messages/poll_votes)", _migration_v32_add_polls),
+    (33, "Unique provider/payment id for idempotency", _migration_v33_unique_payment_provider_id),
 ]
 
 
@@ -1511,4 +1526,3 @@ async def apply_all_migrations(conn: AsyncConnection) -> None:
 
 async def apply_account_schema_if_needed(conn: AsyncConnection) -> None:
     await apply_all_migrations(conn)
-
